@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5" style="max-width:500px;">
+    <div class="card shadow p-4 text-center">
+        <h3>Are you sure to delete this movie?</h3>
+        <p class="text-danger">{{ movie.title }}</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button class="btn btn-danger w-100">Delete</button>
+        </form>
+
+        <a href="{% url 'list_movies' %}" class="btn btn-secondary w-100 mt-3">Cancel</a>
+    </div>
+</div>
+
+{% endblock %}

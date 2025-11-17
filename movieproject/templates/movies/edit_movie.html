@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="card shadow-lg p-4">
+        <h2 class="text-center mb-4">Edit Movie ✏️</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>Movie Title</label>
+                {{ form.title }}
+            </div>
+
+            <div class="mb-3">
+                <label>Poster</label>
+                {{ form.poster }}
+                <img src="{{ form.instance.poster.url }}" width="100" class="mt-2 rounded">
+            </div>
+
+            <div class="mb-3">
+                <label>Description</label>
+                {{ form.description }}
+            </div>
+
+            <div class="mb-3">
+                <label>Release Date</label>
+                {{ form.release_date }}
+            </div>
+
+            <div class="mb-3">
+                <label>Actors</label>
+                {{ form.actors }}
+            </div>
+
+            <div class="mb-3">
+                <label>Rating</label>
+                {{ form.rating }}
+            </div>
+
+            <div class="mb-3">
+                <label>Category</label>
+                {{ form.category }}
+            </div>
+
+            <div class="mb-3">
+                <label>YouTube Trailer Link</label>
+                {{ form.trailer_link }}
+            </div>
+
+            <button class="btn btn-primary w-100">Save Changes</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

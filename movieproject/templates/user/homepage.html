@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm p-4 mb-4">
+        <h2>Welcome, {{ request.user.first_name }} 👋</h2>
+        <p>Your favourite movies are just a click away.</p>
+
+        <a href="{% url 'list_movies' %}" class="btn btn-primary mt-3">
+            Browse All Movies 🎥
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

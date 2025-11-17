@@ -1,0 +1,28 @@
+<form class="search-form d-flex align-items-center"
+      method="get"
+      action="{% url 'list_movies' %}">
+
+    <!-- Search Input -->
+    <input
+      type="text"
+      name="q"
+      value="{{ request.GET.q }}"
+      placeholder="Search Movies..."
+    >
+
+    <!-- Category Dropdown -->
+    <select name="cat" class="form-select"
+            style="border-radius: 0; margin-left: -2px; margin-right: 5px;">
+        <option value="">All Categories</option>
+        <option value="Action">Action</option>
+        <option value="Drama">Drama</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Thriller">Thriller</option>
+    </select>
+
+    <!-- Search Button -->
+    <button type="submit">
+        <i class="ti ti-search"></i>
+    </button>
+
+</form>

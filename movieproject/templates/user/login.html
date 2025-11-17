@@ -1,0 +1,90 @@
+{% load static %}
+{% block content %}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: #f3f4f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .login-box {
+        background: white;
+        padding: 35px;
+        width: 350px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    label {
+        float: left;
+        font-size: 14px;
+        margin-bottom: 5px;
+        color: #333;
+    }
+
+    input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 12px;
+        background: #4A90E2;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+        background: #357ABD;
+    }
+
+    .msg {
+        color: red;
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+</style>
+
+
+<div class="login-box">
+
+    {% for msg in messages %}
+    <p class="msg">{{ msg }}</p>
+    {% endfor %}
+
+    <h2>Login</h2>
+
+    <form action="" method="post">
+        {% csrf_token %}
+
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username">
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password">
+
+        <input type="submit" value="Login">
+    </form>
+</div>
+
+{% endblock %}

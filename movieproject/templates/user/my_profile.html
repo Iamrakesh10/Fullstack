@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="max-width:600px; margin:auto; padding:20px;">
+    <div style="background:white; padding:25px; border-radius:15px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+
+        <h2 style="text-align:center;">My Profile</h2>
+        <br>
+
+        <p><strong>Username:</strong> {{ request.user.username }}</p>
+        <p><strong>First Name:</strong> {{ request.user.first_name }}</p>
+        <p><strong>Last Name:</strong> {{ request.user.last_name }}</p>
+        <p><strong>Email:</strong> {{ request.user.email }}</p>
+        <p><strong>Mobile:</strong> {{ profile.mobile }}</p>
+        <p><strong>Age:</strong> {{ profile.age }}</p>
+        <p><strong>Gender:</strong> {{ profile.gender }}</p>
+
+        <br>
+        <a href="{% url 'editprofile' %}" class="btn btn-primary">Edit Profile</a>
+
+    </div>
+</div>
+
+{% endblock %}
